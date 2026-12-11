@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AETHER MAZE — Neon Labyrinth Puzzle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Persistent Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <button id="btn-logo-home" class="brand-btn" title="Return to Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="3" width="26" height="26" rx="6" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M9 9H19V15H13V23H23" stroke="var(--accent-cyan)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="23" cy="23" r="2.2" fill="var(--accent-magenta)"/>
+          </svg>
+        </span>
+        <span class="brand-text">AETHER<span class="brand-accent">MAZE</span></span>
+      </button>
+    </div>
+
+    <div class="header-stats">
+      <button id="btn-profile-pill" class="stat-pill stat-pill-btn" title="Edit Player Callsign">
+        <span class="pill-icon">👤</span>
+        <span id="hud-player-name">Runner</span>
+      </button>
+      <div class="stat-pill" title="Total Coins">
+        <span class="pill-icon coin-dot">●</span>
+        <span id="hud-total-coins">0</span>
+      </div>
+      <div class="stat-pill" title="Total Campaign Stars">
+        <span class="pill-icon star-icon">★</span>
+        <span id="hud-total-stars">0 / 300</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-shop" class="icon-btn" title="Skins &amp; Trails Shop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 .9-4.5 4.4 1 6.2L12 16.5 6.5 19.5l1-6.2L3 8.9 9 8z"/></svg>
+        <span class="btn-label">Skins</span>
+      </button>
+      <button id="btn-achievements" class="icon-btn" title="Achievements">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+        <span class="btn-label">Awards</span>
+      </button>
+      <button id="btn-leaderboard" class="icon-btn" title="Leaderboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        <span class="btn-label">Ranks</span>
+      </button>
+      <button id="btn-howto" class="icon-btn" title="How to Play">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></svg>
+      </button>
+      <button id="btn-music-toggle" class="icon-btn" title="Toggle Background Music">
+        <svg id="icon-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </button>
+      <button id="btn-sfx-toggle" class="icon-btn" title="Toggle Sound Effects">
+        <svg id="icon-sfx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>
+      </button>
+      <button id="btn-theme-toggle" class="icon-btn" title="Toggle Dark / Light Theme">
+        <svg id="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="home-screen" class="screen active">
+      <div class="hero-section">
+        <div class="hero-badge">100 HAND-TUNED LEVELS • 6 GAME MODES • DAILY CHALLENGES</div>
+        <h1 class="hero-title">NAVIGATE THE <span class="neon-text">NEON LABYRINTH</span></h1>
+        <p class="hero-subtitle">
+          Master procedurally engineered mazes across four difficulty tiers, race the clock in Time Challenge, or push your limits in Endless Mode.
+        </p>
+
+        <div class="hero-cta-row">
+          <button id="btn-play-now" class="btn btn-primary btn-xl">
+            <span class="btn-glow"></span>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span id="play-now-label">PLAY LEVEL 1</span>
+          </button>
+          <button id="btn-open-levels" class="btn btn-secondary btn-xl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            100 LEVELS
+          </button>
+        </div>
+      </div>
+
+      <!-- Daily Challenge Banner -->
+      <div class="daily-banner card-glass">
+        <div class="daily-info">
+          <div class="daily-tag">
+            <span class="pulse-dot"></span>
+            DAILY CHALLENGE • <span id="daily-date-label">TODAY</span>
+          </div>
+          <h2 id="daily-title">Daily Quantum Labyrinth</h2>
+          <p id="daily-meta">21×21 Braided Maze • Time Limit 90s • Reward: +120 Coins</p>
+        </div>
+        <div class="daily-actions">
+          <div class="daily-streak-box">
+            <span class="streak-num" id="daily-streak-count">0</span>
+            <span class="streak-lbl">DAY STREAK</span>
+          </div>
+          <button id="btn-play-daily" class="btn btn-accent">
+            <span id="daily-btn-text">PLAY DAILY</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Game Modes Grid -->
+      <div class="section-heading">
+        <h3>GAME MODES</h3>
+        <span class="section-sub">Choose your challenge — every run is procedurally verified solvable</span>
+      </div>
+
+      <div class="modes-grid">
+        <button class="mode-card mode-easy" data-mode="easy">
+          <div class="mode-top">
+            <span class="mode-badge">EASY</span>
+            <span class="mode-grid-size">11×11</span>
+          </div>
+          <h4>Beginner Maze</h4>
+          <p>Smooth corridors and gentle turns. Ideal for warmups and speed runs.</p>
+          <div class="mode-footer">
+            <span>+25 Coins</span>
+            <span class="mode-arrow">Play →</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-medium" data-mode="medium">
+          <div class="mode-top">
+            <span class="mode-badge">MEDIUM</span>
+            <span class="mode-grid-size">17×17</span>
+          </div>
+          <h4>Tactical Grid</h4>
+          <p>Balanced junctions, deceptive loops, and hidden coin detours.</p>
+          <div class="mode-footer">
+            <span>+45 Coins</span>
+            <span class="mode-arrow">Play →</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-hard" data-mode="hard">
+          <div class="mode-top">
+            <span class="mode-badge">HARD</span>
+            <span class="mode-grid-size">23×23</span>
+          </div>
+          <h4>Complex Circuit</h4>
+          <p>Deep branching dead ends built with Hunt-and-Kill &amp; Prim algorithms.</p>
+          <div class="mode-footer">
+            <span>+75 Coins</span>
+            <span class="mode-arrow">Play →</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-expert" data-mode="expert">
+          <div class="mode-top">
+            <span class="mode-badge">EXPERT</span>
+            <span class="mode-grid-size">31×31</span>
+          </div>
+          <h4>Abyssal Core</h4>
+          <p>Massive 31×31 labyrinth with dynamic Neon Torchlight visibility.</p>
+          <div class="mode-footer">
+            <span>+120 Coins</span>
+            <span class="mode-arrow">Play →</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-time" data-mode="time">
+          <div class="mode-top">
+            <span class="mode-badge">TIME CHALLENGE</span>
+            <span class="mode-grid-size" id="home-best-time">Best: --</span>
+          </div>
+          <h4>Beat the Clock</h4>
+          <p>Escape before the countdown hits zero. Remaining seconds grant bonus coins!</p>
+          <div class="mode-footer">
+            <span>+90 Coins + Bonus</span>
+            <span class="mode-arrow">Race →</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-endless" data-mode="endless">
+          <div class="mode-top">
+            <span class="mode-badge">ENDLESS MAZE</span>
+            <span class="mode-grid-size" id="home-best-streak">Best Streak: 0</span>
+          </div>
+          <h4>Infinite Gauntlet</h4>
+          <p>Non-stop randomly generated mazes that grow larger with every escape.</p>
+          <div class="mode-footer">
+            <span>Scaling Rewards</span>
+            <span class="mode-arrow">Enter →</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL SELECTION SCREEN ==================== -->
+    <section id="levels-screen" class="screen">
+      <div class="screen-toolbar">
+        <div class="toolbar-left">
+          <button id="btn-levels-back" class="btn btn-ghost">← Back</button>
+          <div>
+            <h2>CAMPAIGN • 100 LEVELS</h2>
+            <p class="toolbar-sub">Progressively challenging mazes across 6 neon sectors</p>
+          </div>
+        </div>
+        <div class="level-filters" role="tablist">
+          <button class="filter-chip active" data-filter="all">All (100)</button>
+          <button class="filter-chip" data-filter="easy">Easy (1–20)</button>
+          <button class="filter-chip" data-filter="medium">Medium (21–45)</button>
+          <button class="filter-chip" data-filter="hard">Hard (46–75)</button>
+          <button class="filter-chip" data-filter="expert">Expert (76–100)</button>
+        </div>
+      </div>
+
+      <div id="levels-grid" class="levels-grid"></div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="game-screen" class="screen">
+      <div class="game-hud card-glass">
+        <div class="hud-group hud-title-group">
+          <button id="btn-game-exit" class="btn btn-ghost btn-sm" title="Back to Menu">← Menu</button>
+          <div class="hud-level-meta">
+            <div class="hud-mode-badge" id="game-mode-badge">LEVEL 1</div>
+            <div class="hud-level-name" id="game-level-title">Neon Sector • 9×9</div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-metrics">
+          <div class="metric-box" id="metric-timer-box">
+            <span class="metric-label" id="metric-timer-label">TIME</span>
+            <span class="metric-value" id="hud-timer">00:00.0</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">MOVES</span>
+            <span class="metric-value" id="hud-moves">0</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">COINS</span>
+            <span class="metric-value coin-val" id="hud-run-coins">0</span>
+          </div>
+          <div class="metric-box" id="metric-par-box">
+            <span class="metric-label" id="metric-par-label">PAR</span>
+            <span class="metric-value" id="hud-par">--</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-controls">
+          <button id="btn-hint" class="btn btn-accent btn-sm" title="Show Shortest Path Hint (H)">
+            💡 Hint <span id="hint-cost-badge" class="badge-mini">FREE</span>
+          </button>
+          <button id="btn-restart" class="btn btn-secondary btn-sm" title="Restart Maze (R)">
+            ↻ Restart
+          </button>
+          <button id="btn-pause" class="btn btn-secondary btn-sm" title="Pause Game (Esc / P)">
+            ⏸ Pause
+          </button>
+        </div>
+      </div>
+
+      <div class="canvas-stage" id="canvas-stage">
+        <canvas id="maze-canvas"></canvas>
+        <div id="canvas-overlay-msg" class="canvas-overlay-msg hidden"></div>
+      </div>
+
+      <!-- Mobile / Touch D-Pad + Swipe Note -->
+      <div class="touch-controls-bar" id="touch-controls-bar">
+        <div class="dpad" aria-label="Touch Movement Controls">
+          <button class="dpad-btn dpad-up" data-dir="up" aria-label="Move Up">▲</button>
+          <button class="dpad-btn dpad-left" data-dir="left" aria-label="Move Left">◀</button>
+          <div class="dpad-center"></div>
+          <button class="dpad-btn dpad-right" data-dir="right" aria-label="Move Right">▶</button>
+          <button class="dpad-btn dpad-down" data-dir="down" aria-label="Move Down">▼</button>
+        </div>
+        <div class="controls-hint-text">
+          <span>Use <strong>WASD</strong> / <strong>Arrow Keys</strong>, swipe on the maze, or use the D-Pad</span>
+          <span>Shortcuts: <strong>H</strong> Hint • <strong>R</strong> Restart • <strong>P</strong> Pause</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Pause Modal -->
+  <div id="pause-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card card-glass modal-sm">
+      <div class="modal-header">
+        <h3>GAME PAUSED</h3>
+      </div>
+      <div class="modal-body center-col">
+        <p class="muted-text" id="pause-subtitle">Take a breather. Your progress is safe.</p>
+        <div class="modal-stack-btns">
+          <button id="btn-resume" class="btn btn-primary btn-block">▶ Resume Game</button>
+          <button id="btn-pause-restart" class="btn btn-secondary btn-block">↻ Restart Level</button>
+          <button id="btn-pause-quit" class="btn btn-ghost btn-block">← Exit to Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victory-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card card-glass victory-card">
+      <div class="victory-stars" id="victory-stars">
+        <span class="v-star">★</span>
+        <span class="v-star">★</span>
+        <span class="v-star">★</span>
+      </div>
+      <h2 class="victory-title" id="victory-title">MAZE CLEARED!</h2>
+      <p class="muted-text" id="victory-subtitle">Sector Complete</p>
+
+      <div class="victory-stats-grid">
+        <div class="v-stat">
+          <span class="v-stat-lbl">Time</span>
+          <span class="v-stat-val" id="v-time">00:00</span>
+        </div>
+        <div class="v-stat">
+          <span class="v-stat-lbl">Moves</span>
+          <span class="v-stat-val" id="v-moves">0</span>
+        </div>
+        <div class="v-stat">
+          <span class="v-stat-lbl">Coins Earned</span>
+          <span class="v-stat-val coin-val" id="v-coins">+0</span>
+        </div>
+      </div>
+
+      <div class="victory-actions">
+        <button id="btn-v-next" class="btn btn-primary btn-lg">Next Level →</button>
+        <button id="btn-v-replay" class="btn btn-secondary">Replay</button>
+        <button id="btn-v-menu" class="btn btn-ghost">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameover-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card card-glass gameover-card">
+      <div class="gameover-icon">⏱️</div>
+      <h2 class="gameover-title">TIME EXPIRED</h2>
+      <p class="muted-text" id="gameover-subtitle">The labyrinth sealed before you escaped.</p>
+
+      <div class="victory-stats-grid">
+        <div class="v-stat">
+          <span class="v-stat-lbl">Moves Made</span>
+          <span class="v-stat-val" id="go-moves">0</span>
+        </div>
+        <div class="v-stat">
+          <span class="v-stat-lbl">Coins Found</span>
+          <span class="v-stat-val coin-val" id="go-coins">0</span>
+        </div>
+        <div class="v-stat">
+          <span class="v-stat-lbl">Streak</span>
+          <span class="v-stat-val" id="go-streak">0</span>
+        </div>
+      </div>
+
+      <div class="victory-actions">
+        <button id="btn-go-retry" class="btn btn-primary btn-lg">↻ Try Again</button>
+        <button id="btn-go-menu" class="btn btn-ghost">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skins & Trails Shop Modal -->
+  <div id="shop-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card card-glass modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3>RUNNER SKINS &amp; TRAILS</h3>
+          <p class="muted-text">Spend earned coins to customize your neon orb</p>
+        </div>
+        <button class="btn-close-modal" data-close="shop-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="shop-grid" class="shop-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievements Modal -->
+  <div id="achievements-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card card-glass modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3>ACHIEVEMENTS</h3>
+          <p class="muted-text" id="achievements-summary">0 / 12 Unlocked</p>
+        </div>
+        <button class="btn-close-modal" data-close="achievements-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="achievements-list" class="achievements-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div id="leaderboard-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card card-glass modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3>GLOBAL &amp; LOCAL LEADERBOARD</h3>
+          <p class="muted-text">Top runners ranked by Campaign Stars, Endless Streak &amp; Time Challenge</p>
+        </div>
+        <button class="btn-close-modal" data-close="leaderboard-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="lb-tabs">
+          <button class="filter-chip active" data-lb="campaign">Campaign Stars</button>
+          <button class="filter-chip" data-lb="endless">Endless Streak</button>
+          <button class="filter-chip" data-lb="time">Time Challenge</button>
+        </div>
+        <div id="leaderboard-table-wrap" class="lb-table-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="howto-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card card-glass modal-md">
+      <div class="modal-header">
+        <h3>HOW TO PLAY</h3>
+        <button class="btn-close-modal" data-close="howto-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body howto-content">
+        <div class="howto-item">
+          <span class="howto-badge">1</span>
+          <div>
+            <strong>Move Smoothly</strong>
+            <p>Use <code>Arrow Keys</code> or <code>WASD</code> on desktop, or swipe / use the on-screen D-Pad on mobile.</p>
+          </div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">2</span>
+          <div>
+            <strong>Reach the Exit Portal</strong>
+            <p>Navigate from the green spawn pad to the pulsing magenta exit vortex. Collect golden coins along side paths!</p>
+          </div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">3</span>
+          <div>
+            <strong>Earn 3 Stars &amp; Hints</strong>
+            <p>Beat the Par Time and Move count for 3 stars. Stuck? Press <strong>Hint (H)</strong> to reveal the shortest BFS path.</p>
+          </div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">4</span>
+          <div>
+            <strong>Modes &amp; Rewards</strong>
+            <p>Conquer 100 Campaign levels, test your reflexes in Time Challenge &amp; Endless Mode, and keep your Daily Challenge streak alive!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile / Callsign Modal -->
+  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card card-glass modal-sm">
+      <div class="modal-header">
+        <h3>RUNNER PROFILE</h3>
+        <button class="btn-close-modal" data-close="profile-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="input-label" for="player-name-input">Leaderboard Callsign</label>
+        <input id="player-name-input" class="text-input" type="text" maxlength="18" placeholder="Enter your name..." />
+        <div class="modal-footer-row">
+          <button id="btn-save-profile" class="btn btn-primary">Save Name</button>
+          <button id="btn-reset-progress" class="btn btn-danger-ghost" title="Erase all saved data">Reset Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Modular Game Scripts (classic order works over both file:// and http://) -->
+  <script src="js/rng.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/maze.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
